@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      width: 320px;
+      padding: 24px;
+      background: #09090b; /* Extremely dark zinc */
+      color: #fafafa;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.35);
+    }
+    .header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #fecdd3, #fda4af);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      padding-left: 42px;
+    }
+
+    /* ── Buttons ── */
+    .btn-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      overflow: hidden;
+      line-height: 1.3;
+      text-align: left;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.25s;
+      background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+    .btn:hover::before { opacity: 1; }
+    .btn:active { transform: translateY(0); }
+
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Individual button themes */
+    #startSingleBtn2 {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+      border: none;
+    }
+    #startAllBtn {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      border: none;
+    }
+
+    /* Extracting state */
+    .btn.extracting {
+      pointer-events: none;
+      background: linear-gradient(270deg, #f59e0b, #f97316, #f59e0b) !important;
+      background-size: 200% 100% !important;
+      animation: shimmer 1.6s ease infinite;
+      box-shadow: 0 4px 18px rgba(245,158,11,0.45) !important;
+      color: #000;
+      border: none;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Dropdown Options Styling */
+    select.input-field option {
+      background-color: #09090b;
+      color: #ffffff;
+    }
+    
+    /* Text Inputs */
+    .input-field {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus {
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">📝</div>
+    <h1>TestFunda Extractor</h1>
+  </div>
+  <p class="tagline">Run <strong>📄 / 📚 / ⏱️</strong> from the <strong>Solution Key</strong> page.<br>Run <strong>⚡ Timings Only</strong> from the <strong>Overview</strong> page.</p>
+
+  <div id="progressContainer" style="display: none; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px;">
+      <span id="progressText">Starting extraction...</span>
+      <span id="progressPercent" style="color: #6366f1;">0%</span>
+    </div>
+    <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
+      <div id="progressBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 3px; transition: width 0.3s ease;"></div>
+    </div>
+  </div>
+
+  <div class="btn-stack" style="display: none;">
+    <!-- Hiding some TIMINGS ONLY buttons for now if they are not fully parsed yet -->
+    <button class="btn" id="startSingleBtn" title="Extract Current Section + Time" style="grid-column: span 2;">
+      <span class="btn-icon">📄</span> Extract Current Section
+    </button>
+    <button class="btn" id="startCurrentTimingsBtn" title="Extract Current Section Timings" style="display:none;">
+      <span class="btn-icon">⚡</span> Section Time
+    </button>
+    <button class="btn" id="startTimeBtn" title="Extract ALL + Time Analysis" style="display:none;">
+      <span class="btn-icon">⏱️</span> ALL + Time
+    </button>
+    <button class="btn" id="startTimingsOnlyBtn" title="Extract ALL Timings Only" style="display:none;">
+      <span class="btn-icon">⚡</span> ALL Timings
+    </button>
+  </div>
+  
+  <div class="btn-stack">
+    <button class="btn" id="startSingleBtn2" title="Extract currently selected section only">
+      <span class="btn-icon">📄</span> This Section
+    </button>
+    <button class="btn" id="startAllBtn" title="Extract ALL sections one by one">
+      <span class="btn-icon">📚</span> All Sections
+    </button>
+  </div>
+
+  <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+  
+  <div class="header" style="margin-bottom: 12px;">
+    <div class="header-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706); font-size: 18px;">🤖</div>
+    <h1 style="font-size: 15px;">AI Categorizer</h1>
+  </div>
+  
+  <!-- AI Provider toggle -->
+  <div style="display:flex;gap:0;margin-bottom:10px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);">
+    <button id="providerGemini" class="provider-btn active" data-provider="gemini"
+      style="flex:1;padding:8px 6px;font-size:11.5px;font-weight:700;cursor:pointer;
+             background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:none;
+             border-right:1px solid rgba(255,255,255,0.1);letter-spacing:.3px;">
+      ✨ Gemini
+    </button>
+    <button id="providerChatGPT" class="provider-btn" data-provider="chatgpt"
+      style="flex:1;padding:8px 6px;font-size:11.5px;font-weight:700;cursor:pointer;
+             background:rgba(255,255,255,0.06);color:#94a3b8;border:none;letter-spacing:.3px;">
+      🤖 ChatGPT
+    </button>
+  </div>
+
+  <input type="password" id="aiApiKey" class="input-field"
+    placeholder="Gemini API Key"
+    style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);
+           background:rgba(0,0,0,0.2);color:#fff;margin-bottom:8px;
+           font-family:inherit;font-size:12px;outline:none;">
+
+  <select id="aiSection" class="input-field"
+    style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);
+           background:rgba(0,0,0,0.2);color:#fff;margin-bottom:8px;
+           font-family:inherit;font-size:12px;outline:none;">
+    <option value="Logical Reasoning">Logical Reasoning</option>
+    <option value="Abstract Reasoning">Abstract Reasoning</option>
+    <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+    <option value="Verbal Ability and Reading Comprehension">Verbal &amp; RC</option>
+  </select>
+  
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
+    <div>
+        <label style="font-size: 11px; font-weight: 600; color: #94a3b8; display: block; margin-bottom: 3px;">Known Wrong</label>
+        <textarea id="kwInput" class="input-field" placeholder="E.g. 1 15 20" style="width: 100%; height: 38px; padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: #fff; font-family: inherit; font-size: 11.5px; resize: none; outline: none;"></textarea>
+    </div>
+    <div>
+        <label style="font-size: 11px; font-weight: 600; color: #94a3b8; display: block; margin-bottom: 3px;">Not Known Right</label>
+        <textarea id="nrInput" class="input-field" placeholder="E.g. 3 8" style="width: 100%; height: 38px; padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: #fff; font-family: inherit; font-size: 11.5px; resize: none; outline: none;"></textarea>
+    </div>
+    <div>
+        <label style="font-size: 11px; font-weight: 600; color: #94a3b8; display: block; margin-bottom: 3px;">Not Known Wrong</label>
+        <textarea id="nwInput" class="input-field" placeholder="E.g. 21 25" style="width: 100%; height: 38px; padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: #fff; font-family: inherit; font-size: 11.5px; resize: none; outline: none;"></textarea>
+    </div>
+    <div>
+        <label style="font-size: 11px; font-weight: 600; color: #94a3b8; display: block; margin-bottom: 3px;">Known Right</label>
+        <textarea id="krInput" class="input-field" placeholder="E.g. 40 45" style="width: 100%; height: 38px; padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: #fff; font-family: inherit; font-size: 11.5px; resize: none; outline: none;"></textarea>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 8px;">
+    <button class="btn" id="clearAIBtn" style="background: rgba(255,255,255,0.1); flex: 0 0 auto; width: auto; padding: 12px; border: 1px solid rgba(255,255,255,0.1);" title="Clear numbers">
+      <span class="btn-icon" style="background: transparent;">🗑️</span>
+    </button>
+    <button class="btn" id="startAIBtn" style="flex: 1; background: linear-gradient(135deg, #ec4899, #be185d); box-shadow: 0 4px 14px rgba(236,72,153,0.35);">
+      <span class="btn-icon">✨</span> Generate AI Topic Report
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
